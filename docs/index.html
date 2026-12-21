@@ -195,7 +195,7 @@ header{position:sticky;top:0;z-index:50;margin:0 -16px;padding:12px 16px;display
     <svg class="logo" viewBox="0 0 38 38"><rect width="38" height="38" rx="11" fill="url(#lg)"/><path d="M10 13h18M10 13v14h18V13M14 10v5M24 10v5M14 20h4M20 20h4M14 24h4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div><div class="h-title">Расписание ЯГТУ</div><div class="h-sub" id="stamp">загрузка…</div></div>
     <div class="h-right">
-      <button class="icon-btn" id="flipBtn" title="Поменять чётность недель" aria-label="Чётность"><svg class="ic"><use href="#i-swap"/></svg></button>
+      <button class="icon-btn" id="flipBtn" title="Показать все недели / фильтр по номеру недели" aria-label="Недели"><svg class="ic"><use href="#i-swap"/></svg></button>
       <button class="icon-btn" id="themeBtn" aria-label="Тема"><svg class="ic"><use href="#i-auto"/></svg></button>
     </div>
   </header>
@@ -225,7 +225,7 @@ header{position:sticky;top:0;z-index:50;margin:0 -16px;padding:12px 16px;display
 <div id="picker" role="dialog" aria-modal="true" aria-label="Выбор группы">
   <div class="p-grab"></div>
   <div class="p-head"><h2>Группа</h2><button class="icon-btn" id="pClose" aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button></div>
-  <div class="p-search"><svg class="ic"><use href="#i-search"/></svg><input id="pSearch" type="text" placeholder="Например, ИС-21…" autocomplete="off"></div>
+  <div class="p-search"><svg class="ic"><use href="#i-search"/></svg><input id="pSearch" type="text" placeholder="Например, ТСД-12…" autocomplete="off"></div>
   <div id="pList"></div>
 </div>
 
@@ -251,7 +251,6 @@ const fmtDay=new Intl.DateTimeFormat('ru-RU',{weekday:'short',day:'numeric',mont
 const fmtMon=new Intl.DateTimeFormat('ru-RU',{month:'long',year:'numeric'});
 const fmtShort=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'short'});
 const WD=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
-function isoWeek(d){const x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const dn=(x.getUTCDay()+6)%7;x.setUTCDate(x.getUTCDate()-dn+3);const f=new Date(Date.UTC(x.getUTCFullYear(),0,4));return 1+Math.round(((x-f)/864e5-3+((f.getUTCDay()+6)%7))/7)}
 
 let cfg=null,groups=[],lessons=[],groupId=null,groupName=null,userPicked=false;
 const cache=new Map();
@@ -260,9 +259,12 @@ let flip=+(localStorage.getItem('ys_flip')||0);
 let theme=localStorage.getItem('ys_theme')||'auto';
 let pickerOpen=false,toastTimer=null,swipeX=null,swiped=false;
 
-const isNum=d=>((isoWeek(d)+flip)%2)===1;
-const parityLabel=d=>isNum(d)?'числитель':'знаменатель';
-function lessonsFor(d){const n=isNum(d),dd=dow(d);return lessons.filter(l=>l.d===dd&&(l.w===0||(l.w===1)===n)).sort((a,b)=>a.p-b.p)}
+/* --- ПРАВКА 1: фильтр по номеру учебной недели --- */
+let ignoreWeeks=!!flip;
+function weekNum(d){if(!cfg||!cfg.week_ref)return null;const a=monday(d).getTime(),b=monday(fromIso(cfg.week_date)).getTime();return cfg.week_ref+Math.round((a-b)/604800000)}
+const parityLabel=d=>{const wn=weekNum(d);return wn?('неделя '+wn):''};
+function lessonsFor(d){const wn=weekNum(d),dd=dow(d);return lessons.filter(l=>l.d===dd&&(ignoreWeeks||!l.weeks||!wn||l.weeks.includes(wn))).sort((a,b)=>a.p-b.p)}
+
 function bell(p){const b=(cfg&&cfg.bells&&cfg.bells[p-1])||null;return b?{s:b[0],e:b[1]}:null}
 function mins(t){const[h,m]=t.split(':').map(Number);return h*60+m}
 function statusOf(l,d){
@@ -284,7 +286,7 @@ function lessonHTML(l,d,i){
     <div class="pair"><b>${l.p}</b><span>${b?b.s+'<br>'+b.e:''}</span></div>
     <div class="l-body">
       <div class="l-title">${esc(l.s)}</div>
-      <div class="l-meta">${l.t?`<span class="badge ${typeClass(l.t)}">${esc(l.t)}</span>`:''}${l.r?`<span class="badge c-room">${esc(l.r)}</span>`:''}${l.w?`<span class="badge c-other">${l.w===1?'нечёт':'чёт'}</span>`:''}</div>
+      <div class="l-meta">${l.t?`<span class="badge ${typeClass(l.t)}">${esc(l.t)}</span>`:''}${l.r?`<span class="badge c-room">${esc(l.r)}</span>`:''}${l.wtxt?`<span class="badge c-other">${esc(l.wtxt)}</span>`:''}</div>
       ${l.teach?`<div class="l-teach">${esc(l.teach)}</div>`:''}${state}
     </div></article>`;
 }
@@ -360,11 +362,10 @@ function render(){
 function renderFoot(){
   if(!cfg)return;
   const u=new Date(cfg.updated);
-  $('#foot').innerHTML=`Обновлено ${esc(fmtShort.format(u))}, ${String(u.getHours()).padStart(2,'0')}:${String(u.getMinutes()).padStart(2,'0')} · источник: <a href="${esc(cfg.source)}" target="_blank" rel="noopener">ystu.ru</a><br>Чётность не совпадает? Нажми ⇄ сверху.`;
+  $('#foot').innerHTML=`Обновлено ${esc(fmtShort.format(u))}, ${String(u.getHours()).padStart(2,'0')}:${String(u.getMinutes()).padStart(2,'0')} · источник: <a href="${esc(cfg.source)}" target="_blank" rel="noopener">ystu.ru</a><br>Пары не совпадают? Нажми ⇄ — покажу все недели.`;
 }
 function showToast(m){clearTimeout(toastTimer);const t=$('#toast');t.textContent=m;t.classList.add('show');toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
 
-/* ---- загрузка данных ---- */
 async function fetchJSON(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
 async function loadBase(){
   $('#skeleton').classList.add('show');$('#fatal').classList.remove('show');
@@ -403,7 +404,6 @@ async function pickGroup(id,silent){
   }catch(e){$('#skeleton').classList.remove('show');showToast('Не удалось загрузить расписание группы')}
 }
 
-/* ---- выбор группы ---- */
 function renderPicker(){
   const q=$('#pSearch').value.trim().toLowerCase();
   const list=groups.filter(g=>!q||g.name.toLowerCase().includes(q));
@@ -417,7 +417,6 @@ $('#pClose').addEventListener('click',closePicker);
 $('#scrim').addEventListener('click',closePicker);
 $('#groupChip').addEventListener('click',openPicker);
 
-/* ---- навигация ---- */
 $$('.tab').forEach(t=>t.addEventListener('click',()=>{view=t.dataset.view;hap.light();render()}));
 $('#content').addEventListener('click',e=>{
   if(swiped){swiped=false;return}
@@ -436,9 +435,9 @@ $('#content').addEventListener('click',e=>{
   if(cell){sel=cell.dataset.d;hap.light();$$('#mgrid .mcell').forEach(c=>c.classList.toggle('sel',c.dataset.d===sel));renderDayPanel()}
 });
 $('#retryBtn').addEventListener('click',loadBase);
-$('#flipBtn').addEventListener('click',()=>{flip=flip?0:1;localStorage.setItem('ys_flip',flip);hap.light();showToast('Чётность недель переключена ⇄');render()});
+/* --- ПРАВКА 2: кнопка ⇄ = показать все недели / фильтр по неделе --- */
+$('#flipBtn').addEventListener('click',()=>{ignoreWeeks=!ignoreWeeks;flip=ignoreWeeks?1:0;localStorage.setItem('ys_flip',flip);hap.light();showToast(ignoreWeeks?'Показываю все недели':'Фильтр по номеру недели');render()});
 
-/* ---- тема ---- */
 const mqLight=matchMedia('(prefers-color-scheme: light)');
 function applyTheme(){
   let mode=theme==='auto'?(inTG?(wa.colorScheme==='light'?'light':'dark'):(mqLight.matches?'light':'dark')):theme;
@@ -452,7 +451,6 @@ $('#themeBtn').addEventListener('click',()=>{theme=theme==='auto'?'light':theme=
 if(mqLight.addEventListener)mqLight.addEventListener('change',()=>{if(theme==='auto')applyTheme()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pickerOpen)closePicker()});
 
-/* ---- Telegram ---- */
 function syncChrome(){
   if(mbOK)safe(()=>{pickerOpen?wa.MainButton.hide():wa.MainButton.setParams({text:'СЕГОДНЯ',is_active:true,is_visible:true})});
   if(bbOK)safe(()=>{pickerOpen?wa.BackButton.show():wa.BackButton.hide()});
