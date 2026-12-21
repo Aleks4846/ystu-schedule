@@ -14,7 +14,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r parser/requirements.txt
-      - run: python parser/parse.py
+      - id: parse
+        run: python parser/parse.py
+        continue-on-error: true
+      - name: Discover structure
+        if: steps.parse.outcome == 'failure'
+        run: python parser/discover.py
       - name: Commit data
         if: always()
         run: |
