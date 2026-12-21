@@ -13,8 +13,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r parcer/requirements.txt
-      - run: python parcer/parse.py
+      - run: pip install -r ystu-schedule/parcer/requirements.txt
+      - run: python ystu-schedule/parcer/parse.py
       - name: Commit data
         if: always()
         run: |
