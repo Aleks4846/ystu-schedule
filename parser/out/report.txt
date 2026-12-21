@@ -1,0 +1,65 @@
+INDEX https://www.ystu.ru/information/students/raspisanie-zanyatiy/
+TOTAL LINKS 159
+
+--- ссылки с распис/xls/pdf/груп ---
+Расписание занятий	https://www.ystu.ru/information/students/raspisanie-zanyatiy/
+МАХ. Чаты учебных групп	https://www.ystu.ru/information/university/makh-chaty-uchebnykh-grupp/
+	https://ok.ru/group/57067215782046
+Регламент учебных занятий	https://www.ystu.ru/files/students/Регламент%2026-27.pdf
+	https://www.ystu.ru/files/students/Регламент%2026-27.pdf
+	https://www.ystu.ru/files/students/Регламент%2026-27.pdf
+Регламент учебных недель на 2026	https://www.ystu.ru/files/students/Регламент%20учебных%20недель%20на%202026-27.pdf
+/27 учебный год	https://www.ystu.ru/files/students/Регламент%20учебных%20недель%20на%202026-27.pdf
+	https://www.ystu.ru/files/students/Регламент%20учебных%20недель%20на%202026-27.pdf
+	https://www.ystu.ru/files/students/2024-2025_%20Регламент%20ОФО%2010.02.2025.pdf
+Регламент учебного процесса ОФО (версия от 10	https://www.ystu.ru/files/students/Приложение%204%20Регламент%20ОФО%202026-2027.pdf
+.09.2026)	https://www.ystu.ru/files/students/Приложение%204%20Регламент%20ОФО%202026-2027.pdf
+Расписание учебных занятий и экзаменов	https://www.ystu.ru/WPROG/rasp/raspz.php
+	https://www.ystu.ru/files/rasp/2023_2024_Регламент%20ЗФ.pdf
+	https://www.ystu.ru/files/rasp/2023_2024_Регламент%20ЗФ.pdf
+	https://www.ystu.ru/files/rasp/2023_2024_Регламент%20ЗФ.pdf
+	https://www.ystu.ru/files/rasp/2023_2024_Регламент%20ЗФ.pdf
+Заочная и очно-заочная форма обучения регламент 2026-2027 уч.год (версия от 10	https://www.ystu.ru/files/students/Приложение%201%20Регламент%20ЗФ_ОЗФ%202026_2027.pdf
+.09.2026)	https://www.ystu.ru/files/students/Приложение%201%20Регламент%20ЗФ_ОЗФ%202026_2027.pdf
+Заочная и очно-заочная форма обучения регламент преддипломной практики и ГИА на 2026/27 учебный год (версия от 10	https://www.ystu.ru/files/students/Приложение%202%20Преддипломная%20практика%20и%20ГИА%20ЗФ%20и%20ОЗФ%202026_2027.pdf
+.09.2026)	https://www.ystu.ru/files/students/Приложение%202%20Преддипломная%20практика%20и%20ГИА%20ЗФ%20и%20ОЗФ%202026_2027.pdf
+Расписание учебных занятий и экзаменов	https://www.ystu.ru/WPROG/rasp/raspz.php
+ЗФО-ОЗФО Ускоренные образовательные программы регламент 2025-2026 (версия от 02	https://www.ystu.ru/files/students/Регламент%202026_2027%20с%20изменениями.pdf
+.10	https://www.ystu.ru/files/students/Регламент%202026_2027%20с%20изменениями.pdf
+.2026)	https://www.ystu.ru/files/students/Регламент%202026_2027%20с%20изменениями.pdf
+Расписание учебных занятий и экзаменов	https://www.ystu.ru/WPROG/rasp/raspz.php
+Расписание повторных промежуточных аттестаций (пересдач)	https://www.ystu.ru/WPROG/rasp/raspz.php?IDraspz=19210002430
+Расписание занятий	https://www.ystu.ru/information/students/raspisanie-zanyatiy/
+МАХ. Чаты учебных групп	https://www.ystu.ru/information/university/makh-chaty-uchebnykh-grupp/
+	https://ok.ru/group/57067215782046
+	https://ok.ru/group/57067215782046
+script src=/bitrix/js/main/jquery/jquery-3.6.0.min.js?168546515189501
+script src=/bitrix/js/ez.partiallysightedplugin/uhpv-full.min.js?16872541176825
+script src=/bitrix/cache/js/s1/ystu/template_2e72fd2c4c92c8a72fbc42a7369c8c88/template_2e72fd2c4c92c8a72fbc42a7369c8c88_v1.js?17960724001046919
+script src=https://www.googletagmanager.com/gtag/js?id=UA-138699310-1
+
+--- probe depth-1 ---
+
+SUB Студенту | https://www.ystu.ru/information/students/
+  group-links: 0; selects: 0; tables: 0
+
+SUB Памятка студенту | https://www.ystu.ru/information/students/pamyatka-studentu/
+  group-links: 0; selects: 0; tables: 1
+
+SUB Профком студентов | https://www.ystu.ru/information/students/vneuchebnaya-zhizn/
+  group-links: 0; selects: 0; tables: 0
+
+SUB Сведения об образовательной организации | https://www.ystu.ru/sveden/
+  group-links: 0; selects: 0; tables: 0
+
+SUB Студенту | https://www.ystu.ru/students/
+  group-links: 0; selects: 0; tables: 0
+
+SUB Расписание учебных занятий и экзаменов | https://www.ystu.ru/WPROG/rasp/raspz.php
+  group-links: 0; selects: 0; tables: 2
+
+SUB ЗФО-ОЗФО Ускоренные образовательные программы регламент 2025-2026 (версия от 02 | https://www.ystu.ru/files/students/Регламент%202026_2027%20с%20изменениями.pdf
+  group-links: 0; selects: 0; tables: 0
+
+SUB Расписание повторных промежуточных аттестаций (пересдач) | https://www.ystu.ru/WPROG/rasp/raspz.php?IDraspz=19210002430
+  group-links: 0; selects: 0; tables: 2
