@@ -15,8 +15,12 @@ DAYS = ["понедельник","вторник","среда","четверг",
 LOOSE = re.compile(r"[А-ЯЁA-Z]{1,6}[-–]?\s?\d{2}\s?[А-ЯЁA-Zа-яёa-z]?[-–]?\d{0,2}")
 BELLS = [["08:30","10:00"],["10:10","11:40"],["12:10","13:40"],["13:50","15:20"],["15:50","17:20"],["17:30","19:00"],["19:10","20:40"]]
 S = requests.Session()
-S.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126 Safari/537.36"})
-
+S.headers.update({
+    "User-Agent": os.environ.get("YSTU_UA", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"),
+    "Referer": "https://www.ystu.ru/WPROG/rasp/raspz.php",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "ru-RU,ru;q=0.9",
+})
 def get(u):
     r = S.get(u, timeout=30)
     head = r.content[:1500].decode("latin-1").lower()
