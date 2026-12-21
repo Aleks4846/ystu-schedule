@@ -9,8 +9,8 @@ START = BASE + "/WPROG/rasp/raspz.php"
 SAMPLE = BASE + "/WPROG/rasp/raspz.php?raspz=39010026860&idgr=77730648205&lek=0"
 OUT = pathlib.Path(__file__).resolve().parent.parent / "docs" / "data"
 OUTP = pathlib.Path(__file__).resolve().parent / "out"
-CA, CB = "t%2CYPkwHfgoZzGiFwyjwtVlKxSJf", "LI6SHvighJuEtb1T7sSwBy1fMM86l25J"
-COOKIES = [os.environ.get("YSTU_COOKIE", ""), f"{CA}={CB}", f"PHPSESSID={CB}", f"{CA}={CB}; PHPSESSID={CB}"]
+DEFAULT_COOKIE = "WPROGSESSID=dVzScCE9dGXIOQS-RueSP0pOTM5; YTYZEZZID=x2i7PpZ0a7pxibqvMcuX1gG0jIgVUKOw"
+COOKIES = [os.environ.get("YSTU_COOKIE", ""), DEFAULT_COOKIE]
 DAYS = ["понедельник","вторник","среда","четверг","пятница","суббота","воскресенье"]
 LOOSE = re.compile(r"[А-ЯЁA-Z]{1,6}[-–]?\s?\d{2}\s?[А-ЯЁA-Zа-яёa-z]?[-–]?\d{0,2}")
 BELLS = [["08:30","10:00"],["10:10","11:40"],["12:10","13:40"],["13:50","15:20"],["15:50","17:20"],["17:30","19:00"],["19:10","20:40"]]
@@ -18,7 +18,10 @@ S = requests.Session()
 S.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126 Safari/537.36"})
 
 def get(u):
-    r = S.get(u, timeout=30); r.encoding = r.apparent_encoding or "utf-8"; return r
+    r = S.get(u, timeout=30)
+    head = r.content[:1500].decode("latin-1").lower()
+    r.encoding = "windows-1251" if "windows-1251" in head else (r.apparent_encoding or "utf-8")
+    return r
 
 def auth_probe():
     for c in COOKIES:
