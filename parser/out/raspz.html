@@ -1,0 +1,173 @@
+  
+<HTML>
+  <head>
+    <link rel="shortcut icon" href="/WPROG/favicon.png" type="image/png">
+    <title>Корпоративный портал ЯГТУ</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=windows-1251" />
+	<meta name="viewport" content="user-scalable=yes, initial-scale=1.2">
+    <link href="/WPROG/includesCSS/ystu3_screen.css?v4" rel="stylesheet" type="text/css" media="screen, projection" />
+    <link href="/WPROG/includesCSS/ystu3_print.css" rel="stylesheet" type="text/css" media="print" />
+	    <script type="text/javascript" src="/WPROG/includesCSS/cufon-yui.js"></script>
+		<script type="text/javascript" src="/WPROG/includesCSS/cufon-beausans-light.font.js"></script>
+		<script type="text/javascript">
+			Cufon.replace('h1');
+			Cufon.replace('h2');
+		</script>
+    <script type="text/javascript" src="/WPROG/includesCSS/jquery.js"></script>
+    <script type="text/javascript" src="/WPROG/includesCSS/ystu3.js"></script>
+
+	<link rel="stylesheet" type="text/css" href="/WPROG/includesCSS/box1.css"/>
+	<style>
+        /* // * Fix top bitrix panel padding */
+        :root {
+            --bx-panel-top-offset: 0px;
+        }
+        :has(#bx-panel.bx-panel-fixed) {
+            --bx-panel-top-offset: 39px;
+        }
+        :has(#bx-panel.bx-panel-fixed:not(.bx-panel-folded)) {
+            --bx-panel-top-offset: 147px;
+        }
+        :has(#bx-panel.bx-panel-fixed) header.header {
+            top: var(--bx-panel-top-offset) !important;
+        }
+        .burger-menu {
+            top: calc(var(--bx-panel-top-offset) + 4.375rem) !important;
+        }
+        .burger-menu--top {
+            top: calc(var(--bx-panel-top-offset) + 6.875rem) !important;
+        }
+        @media screen and (max-width: 1023px) {
+            .burger-menu {
+                top: calc(var(--bx-panel-top-offset) + 2.75rem) !important;
+            }
+        }
+    </style>
+	
+  </head>
+<BODY>
+<div style="display: none;">
+<iframe scrolling="no" width="0%" height="0%" src="https://www.ystu.ru/"></iframe>
+</div> 
+
+
+<div class="WidthLimiter">
+<div class="Content">
+<div class="ContentHeader">
+	<div class="Logo">
+		<a href="http://www.ystu.ru/"><img src="/WPROG/I/ystu_logo2018.jpg" alt="" /></a>
+	</div>
+	
+            <div class="MainMenuArea">
+              <div class="MainMenuContent">
+                <b class="TLCorner"></b><b class="TRCorner"></b>
+                <ul>
+					<lil><a href="/WPROG">></a>Корпоративный портал ЯГТУ</lil><lir><a href="/WPROG/auth.php">Вход</a></lir><lir>Мы рады вас видеть!</lir><lim>Доброй ночи!</lim>
+                </ul>	
+                <b class="BLCorner"></b><b class="BRCorner"></b>
+              </div>
+            </div>
+</div><!-- ContentHeader -->	<script src='https://www.google.com/recaptcha/api.js'></script>
+<script type="text/javascript">
+function ValidForm() {
+	if (grecaptcha.getResponse() == ""){
+		alert("Подтвердите, что Вы не являетесь роботом!");
+		return false;
+	}
+	return true;
+}
+</script>	
+<div class="LeftColumn" style=" width:344px;">
+	<div class="PaddingBorder">
+		<div class="SideMenuArea">
+			<h3><b class="TLCorner"></b><b class="TRCorner"></b>Вход без пароля<b class="BLCorner"></b><b class="BRCorner"></b></h3>
+
+<div id="main" class="nosidebar">
+    <div id="sidebar">
+    </div>
+    <div id="content">
+<div id="login-form">
+<form action="auth_recap.php" method="post" enctype="multipart/form-data" onsubmit="return ValidForm();">
+<input type="hidden" name="codeYSTU" value="1783492697">
+
+<table border=0>
+<tr>
+    <td align="right" valign="middle" width="40%"><label for="username"><font size="-1" face="arial, sans-serif"></font></label></td>
+    <td align="left" valign="middle" width="60%"><input id="username" name="login" tabindex="1" type="text" hidden /></td>
+</tr>
+<tr>
+    <td align="right" valign="middle" width="40%"><label for="password"><font size="-1" face="arial, sans-serif"></font></label></td>
+    <td align="left" valign="middle" width="60%"><input id="password" name="password" tabindex="2" type="password" hidden /></td>
+</tr>
+<tr>
+    <td align="left" colspan=2>
+		<div tabindex="10" align="right"  class="g-recaptcha" data-sitekey="6LelOUEUAAAAAPmr2wjHxI8FXSgWbfkHClnmifY_"></div>
+		<br>
+    </td>
+</tr>
+<tr>
+    <td align="left">
+         
+    </td>
+    <td align="right">
+        <input type="submit" name="login1" value="Продолжить &#187;" tabindex="5"/>
+    </td>
+</tr>
+<tr><td colspan=2><br>&nbsp;
+<font size="-2" face="arial, sans-serif">
+</font>
+</td></tr>
+</table>
+
+</form>
+</div>
+</div>
+</div>
+
+
+<br>
+    <div class="BottomFooter">
+        <div class="Content">
+			<div class="Copyright">
+	<TABLE width=100%><tr>
+	<td>
+		<font size="-1">
+		<p class="Lightgray">© Ярославский государственный технический университет</p>
+		</font>
+	</td>
+	<td width=100>
+				<span id="sputnik-informer"></span>
+	</td>
+	</tr>
+	</TABLE>	
+			</div>	
+        </div>
+    </div><!-- BottomFooter -->
+</div><!-- WidthLimiter -->
+<!-- sputnik-analytics -->
+<script type="text/javascript">
+       (function(d, t, p) {
+           var j = d.createElement(t); j.async = true; j.type = "text/javascript";
+           j.src = ("https:" == p ? "https:" : "http:") + "//stat.sputnik.ru/cnt.js";
+           var s = d.getElementsByTagName(t)[0]; s.parentNode.insertBefore(j, s);
+       })(document, "script", document.location.protocol);
+</script>	
+<!--2022.12.30 Yandex.Metrika counter -->
+<script type="text/javascript" >
+   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+   m[i].l=1*new Date();
+   for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+   ym(91904138, "init", {
+        clickmap:true,
+        trackLinks:true,
+        accurateTrackBounce:true,
+        webvisor:true
+   });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/91904138" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</BODY>
+</HTML>
