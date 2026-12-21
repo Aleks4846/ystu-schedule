@@ -13,12 +13,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r ystu-schedule/parcer/requirements.txt
-      - run: python ystu-schedule/parcer/parse.py
+      - run: pip install -r parser/requirements.txt
+      - run: python parser/parse.py
       - name: Commit data
         if: always()
         run: |
           git config user.name "schedule-bot"
           git config user.email "actions@github.com"
-          git add docs/data
+          git add -A
           git diff --cached --quiet || (git commit -m "schedule update" && git push)
