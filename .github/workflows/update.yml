@@ -1,0 +1,24 @@
+name: Update schedule
+on:
+  schedule:
+    - cron: "0 2,8,14,20 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  parse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r parser/requirements.txt
+      - run: python parser/parse.py
+      - name: Commit data
+        if: always()
+        run: |
+          git config user.name "schedule-bot"
+          git config user.email "actions@github.com"
+          git add docs/data
+          git diff --cached --quiet || (git commit -m "schedule update" && git push)
