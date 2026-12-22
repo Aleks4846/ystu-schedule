@@ -259,17 +259,19 @@ let flip=+(localStorage.getItem('ys_flip')||0);
 let theme=localStorage.getItem('ys_theme')||'auto';
 let pickerOpen=false,toastTimer=null,swipeX=null,swiped=false;
 
-/* --- ПРАВКА 1: фильтр по номеру учебной недели --- */
+/* --- фильтр по номеру учебной недели --- */
 let ignoreWeeks=!!flip;
 function weekNum(d){if(!cfg||!cfg.week_ref)return null;const a=monday(d).getTime(),b=monday(fromIso(cfg.week_date)).getTime();return cfg.week_ref+Math.round((a-b)/604800000)}
 const parityLabel=d=>{const wn=weekNum(d);return wn?('неделя '+wn):''};
 function lessonsFor(d){const wn=weekNum(d),dd=dow(d);return lessons.filter(l=>l.d===dd&&(ignoreWeeks||!l.weeks||!wn||l.weeks.includes(wn))).sort((a,b)=>a.p-b.p)}
 
+/* --- время пары: своё если есть, иначе глобальные звонки --- */
 function bell(p){const b=(cfg&&cfg.bells&&cfg.bells[p-1])||null;return b?{s:b[0],e:b[1]}:null}
+function timeOf(l){return (l.ts&&l.te)?{s:l.ts,e:l.te}:bell(l.p)}
 function mins(t){const[h,m]=t.split(':').map(Number);return h*60+m}
 function statusOf(l,d){
-  if(iso(d)!==iso(new Date())||!bell(l.p))return'';
-  const now=new Date().getHours()*60+new Date().getMinutes(),b=bell(l.p);
+  if(iso(d)!==iso(new Date())||!timeOf(l))return'';
+  const now=new Date().getHours()*60+new Date().getMinutes(),b=timeOf(l);
   if(now>=mins(b.e))return'past';
   if(now>=mins(b.s))return'live';
   if(mins(b.s)-now<=45)return'soon';
@@ -280,7 +282,7 @@ function typeClass(t){t=(t||'').toLowerCase();
   if(t.startsWith('лаб'))return'c-lab';if(t.startsWith('сем'))return'c-sem';
   if(t.startsWith('экз')||t.startsWith('зач'))return'c-ex';return'c-other'}
 function lessonHTML(l,d,i){
-  const st=statusOf(l,d),b=bell(l.p);
+  const st=statusOf(l,d),b=timeOf(l);
   const state=st==='live'?'<div class="l-state">● сейчас идёт</div>':st==='soon'?'<div class="l-state">скоро</div>':'';
   return`<article class="lesson ${st}" style="--i:${Math.min(i,8)}">
     <div class="pair"><b>${l.p}</b><span>${b?b.s+'<br>'+b.e:''}</span></div>
@@ -304,9 +306,9 @@ function updateBanner(){
   const b=$('#banner');
   if(view!=='today'||!groupId){b.classList.remove('show');return}
   const d=new Date(),now=new Date().getHours()*60+new Date().getMinutes();
-  const next=lessonsFor(d).find(l=>bell(l.p)&&now<mins(bell(l.p).e));
+  const next=lessonsFor(d).find(l=>timeOf(l)&&now<mins(timeOf(l).e));
   if(!next){b.classList.remove('show');return}
-  const bb=bell(next.p);
+  const bb=timeOf(next);
   if(now>=mins(bb.s)){b.classList.remove('soon');$('#bannerTitle').textContent='Сейчас: '+next.s;$('#bannerSub').textContent=`до ${bb.e}${next.r?' · '+next.r:''}`}
   else{const dt=mins(bb.s)-now;b.classList.add('soon');$('#bannerTitle').textContent=`Следующая пара через ${dt>=60?Math.floor(dt/60)+' ч '+dt%60+' мин':dt+' мин'}`;$('#bannerSub').textContent=`${next.s} · ${bb.s}${next.r?' · '+next.r:''}`}
   b.classList.add('show');
@@ -320,7 +322,7 @@ function renderWeek(){
   for(let i=0;i<days;i++){
     const d=addDays(weekStart,i),ls=lessonsFor(d);
     h+=`<section class="wsec${iso(d)===todayIso?' today':''}"><div class="wsec-h"><b>${esc(fmtDay.format(d))}</b><span>${ls.length?ls.length+' пар':''}</span></div>`;
-    h+=ls.length?ls.map(l=>{const b=bell(l.p);return`<div class="wrow"><span class="wp">${l.p}</span><span class="wt">${b?b.s+'–'+b.e:''}</span><span class="ws">${esc(l.s)}</span><span class="wr">${esc(l.r||'')}</span></div>`}).join(''):'<div class="wnone">пар нет</div>';
+    h+=ls.length?ls.map(l=>{const b=timeOf(l);return`<div class="wrow"><span class="wp">${l.p}</span><span class="wt">${b?b.s+'–'+b.e:''}</span><span class="ws">${esc(l.s)}</span><span class="wr">${esc(l.r||'')}</span></div>`}).join(''):'<div class="wnone">пар нет</div>';
     h+='</section>';
   }
   $('#content').innerHTML=h;$('#banner').classList.remove('show');
@@ -435,7 +437,6 @@ $('#content').addEventListener('click',e=>{
   if(cell){sel=cell.dataset.d;hap.light();$$('#mgrid .mcell').forEach(c=>c.classList.toggle('sel',c.dataset.d===sel));renderDayPanel()}
 });
 $('#retryBtn').addEventListener('click',loadBase);
-/* --- ПРАВКА 2: кнопка ⇄ = показать все недели / фильтр по неделе --- */
 $('#flipBtn').addEventListener('click',()=>{ignoreWeeks=!ignoreWeeks;flip=ignoreWeeks?1:0;localStorage.setItem('ys_flip',flip);hap.light();showToast(ignoreWeeks?'Показываю все недели':'Фильтр по номеру недели');render()});
 
 const mqLight=matchMedia('(prefers-color-scheme: light)');
