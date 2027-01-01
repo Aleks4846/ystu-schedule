@@ -1,6 +1,6 @@
 START https://www.ystu.ru/WPROG/rasp/raspz.php len=6288
 FORM action=auth_recap.php method=post
-  input name=codeYSTU type=hidden value=850717081
+  input name=codeYSTU type=hidden value=289836044
   input name=login type=text value=None
   input name=password type=password value=None
   input name=login1 type=submit value=Продолжить »
